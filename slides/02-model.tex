@@ -1,10 +1,9 @@
 % 2:15--4:15. Simulation workflow and calibration.
-\begin{frame}{Coupled simulation in COMSOL 6.4}
-  \credit{Stationary studies at 8 V and at 1 V intervals from 1 to 8 V. \quad Model and Validation, pp. 1--2.}
+\begin{frame}{Coupled model in COMSOL 6.4}
   \begin{columns}[onlytextwidth,c]
     \begin{column}{.45\textwidth}
       \topic{Electric Currents}
-      Both outer pads receive the same voltage. The central pad is grounded.
+      We varied the voltage on both outer pads from 1 to 8~V in 1~V steps and grounded the central pad.
       \par\vspace{2.6mm}
       \topic{Heat Transfer in Solids}
       Joule heating $Q = \mathbf{J}\cdot\mathbf{E}$ sets the heat input. The surroundings are at 295.15~K.
@@ -21,13 +20,13 @@
       $g = g_0 + \Delta g$, \quad $g_0 = 10$~\um
     \end{column}
   \end{columns}
-  \note{We average vertical displacement over each end face. At 8 V the two means are approximately +5.508 and -5.502 micrometres. Their difference is the extra opening. The final gap also includes the initial clearance. Source is the double square jaw displacement export and Table4 comparison CSV.}
+  \note{We ran two stationary studies in COMSOL 6.4, one at 8 V and a voltage sweep. We average vertical displacement over each end face. At 8 V the two means are approximately +5.508 and -5.502 micrometres. Their difference is the extra opening. The final gap also includes the initial clearance. Source is the double square jaw displacement export and Table4 comparison CSV.}
 \end{frame}
 
-\begin{frame}{Which surfaces lose heat and which stay fixed?}
-  \credit{Double square design at 8 V. \quad Boundary tests and \paperlink, Table 4.}
-  We tested three combinations of cooling and restraint on the same mesh.
-  \par\vspace{3mm}
+\begin{frame}{Thermal and mechanical boundary conditions}
+  \papersource{Table 4.}
+  We tested the double square design at 8~V using the same mesh in all three cases.
+  \par\vspace{1mm}
   \begin{center}
     \resultsfont
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
@@ -42,8 +41,8 @@
       \bottomrule
     \end{tabular*}
   \end{center}
-  \vspace{2mm}
-  \topic{We used the published 8 V results to select the third case.}
-  This makes the comparison partly a calibration. We used $h = 5{,}000$~W/(m$^2$ K) on the cooled faces and insulated the remaining faces.
+  \vspace{1mm}
+  \topic{Calibration}
+  We selected the third case using the published 8~V results. We applied $h = 5{,}000$~W/(m$^2$ K) on the cooled faces and insulated the remaining faces.
   \note{Holding the pad restraints fixed isolates the thermal effect in the first two rows. Changing the restraint in the last two rows alters travel while the temperatures stay the same. We applied the selected conditions to all five designs. The four beam roots are fixed, and the substrate enters through the boundary conditions. Source is Boundary tests at 8 V, pattern 3.}
 \end{frame}

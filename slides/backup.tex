@@ -1,9 +1,8 @@
 % Extra detail for the discussion. Move a frame above \appendix to include it in the talk.
-\begin{frame}{Model inputs and reference paper}
-  \credit{Supplementary material. \quad \paperlink, Table 1 and Section 2.5.}
+\begin{frame}{Material properties and geometry}
   \begin{columns}[onlytextwidth,T]
     \begin{column}{.47\textwidth}
-      \topic{Polysilicon in the reconstruction}
+      \topic{Polysilicon properties}
       {\small\renewcommand{\arraystretch}{1.2}
       \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
         Young's modulus & 170 GPa \\
@@ -21,14 +20,14 @@
     \end{column}
   \end{columns}
   \vspace{5mm}
+  \topic{Reference}
   \small P. Dadash Pour, M. Ghommem and A. Abdelkefi (2023). \emph{Modeling and Design Enhancement of Electrothermal Actuators for Microgripping Applications.} Applied Sciences, 13(18), 10140. \href{https://doi.org/10.3390/app131810140}{\textcolor{Teal}{doi.org/10.3390/app131810140}}
   \note{The anchor layout and hole offsets were reconstructed from the drawings. Our model uses COMSOL 6.4 and the paper uses 5.6. Source is Model and Validation, page 2.}
 \end{frame}
 
-\begin{frame}{Actuator response to an 8 V step}
-  \credit{Supplementary material. \quad Actuator transient tests and \paperlink, Table 3.}
-  \topic{A single row of square holes shortened the rise time in both actuators.}
-  \vspace{1.5mm}
+\begin{frame}{Transient actuator response at 8 V}
+  \papersource{Table 3.}
+  We applied an 8~V step to each actuator with and without a single row of square holes.
   \begin{center}
     \resultsfont
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}

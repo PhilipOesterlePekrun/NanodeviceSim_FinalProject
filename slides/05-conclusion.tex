@@ -1,20 +1,20 @@
 % 9:10--10:00. Close before the appendix.
-\begin{frame}{What the model supports}
-  \credit{COMSOL gripper results at 8 V. \quad \paperlink, Table 4.}
-  \begin{columns}[onlytextwidth,c]
-    \begin{column}{.41\textwidth}
-      \topic{Final gap at 8 V}
-      {\fontsize{30}{33}\selectfont\bfseries 21.01~\um\par}
-      \vspace{4mm}
-      \figtext{The 10~\um{} initial gap plus 11.01~\um{} of jaw travel. The paper reports 21.24~\um.}
-    \end{column}
-    \begin{column}{.53\textwidth}
-      \topic{Design choice}
-      Two rows of square holes gave the largest opening and the coolest tips among the five designs we tested.
-      \par\vspace{4.5mm}
-      \topic{Strength remains uncertain}
-      The peak stress depends on mesh size and sampling. A physical corner radius would make the local stress comparison more meaningful.
-    \end{column}
-  \end{columns}
+\begin{frame}{Conclusions}
+  At 8~V, the gripper with two rows of square holes had the largest final gap and the lowest mean tip temperature of the five designs.
+  \par\vspace{3mm}
+  \begin{center}
+    \resultsfont
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+      \toprule
+      Quantity & Plain arms & Two rows of square holes & Change \\
+      \midrule
+      Final gap (\um) & 19.89 & 21.01 & $+1.12$~\um \\
+      Upper tip (\degC) & 978.4 & 726.3 & $-252.1$~K \\
+      \bottomrule
+    \end{tabular*}
+  \end{center}
+  \vspace{3mm}
+  \topic{Limitations}
+  The 8~V comparison depends on the boundary conditions selected during calibration. The peak stress varied with mesh size and sampling, so these results cannot establish a strength margin.
   \note{The calibration limits how much agreement at 8 V can tell us. The paper reports the lowest peak stress for two rows of circular holes. Our nominal mesh reverses that ranking. We cannot infer a strength margin from these peak values.}
 \end{frame}

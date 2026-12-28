@@ -1,7 +1,7 @@
 % Copy a complete frame into the appropriate section. This file is not in the default deck.
 % For a title and text, remove the columns environment and write directly in the frame.
-\begin{frame}{How the device works}
-  \credit{Source or short reference}
+\begin{frame}{Operating principle}
+  % For a published figure, include its citation, e.g. \papersource{Fig. 13. \licensefig}
   \begin{columns}[onlytextwidth,c]
     \begin{column}{.54\textwidth}
       \includegraphics[width=\linewidth]{assets/Double_square_Jaw_Y_8V.png}
@@ -18,8 +18,8 @@
   \note{Add the speaker's explanation and the full source here.}
 \end{frame}
 
-\begin{frame}{Comparison at a common operating point}
-  \credit{Data source and conditions}
+\begin{frame}{Comparison at 8 V}
+  \papersource{Table 4.}
   \begin{center}
     \resultsfont
     \begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}lrr@{}}
@@ -31,6 +31,5 @@
       \bottomrule
     \end{tabular*}
   \end{center}
-  \point{State the result of the comparison.}
   \note{Record the data source and the interpretation.}
 \end{frame}

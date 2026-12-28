@@ -1,11 +1,13 @@
 % 0:00--2:15. Paper and geometry.
-\begin{frame}[plain]
+\begin{frame}[plain,c]
   \titlepage
   \note{The cover shows the temperature distribution of our two-row square gripper at 8 V. It comes from page 1 of our model and validation report.}
 \end{frame}
 
-\begin{frame}{How the gripper opens}
-  \credit{\paperlink, Fig. 13. \licensefig}
+\begin{frame}{Geometry and operating principle}
+  \papersource{Fig. 13. \licensefig}
+  Pour et al. studied how perforations in the hot arms affect jaw travel and tip temperature.
+  \par\vspace{3mm}
   \begin{columns}[onlytextwidth,c]
     \begin{column}{.59\textwidth}
       \includegraphics[width=\linewidth]{assets/paper-geometry.png}
@@ -13,25 +15,23 @@
       \figtext{The two 150~\um{} jaws start 10~\um{} apart.}
     \end{column}
     \begin{column}{.37\textwidth}
-      \topic{Two mirrored actuators}
-      Current heats the narrow polysilicon arms more than the wider arms.
+      \topic{Electrothermal actuation}
+      In each actuator, the narrow polysilicon arm heats up more than the wider arm.
       \par\vspace{3mm}
-      The hotter arms expand farther. The difference bends the two jaws in opposite directions.
+      The two arms expand by different amounts. The mirrored actuators bend in opposite directions, opening the jaws.
     \end{column}
   \end{columns}
-  \vspace{4mm}
-  \point{Pour et al. proposed holes in the hot arms for more travel and cooler tips.}
   \note{The original article is Modeling and Design Enhancement of Electrothermal Actuators for Microgripping Applications, by P. Dadash Pour, M. Ghommem and A. Abdelkefi, doi:10.3390/app131810140. The authors used COMSOL 5.6. Figure 13 is reproduced under CC BY 4.0.}
 \end{frame}
 
-\begin{frame}{Hole patterns in the hot arms}
-  \credit{\paperlink, Fig. 7a and 7d. \licensefig\quad Gripper geometry from our COMSOL model.}
+\begin{frame}{Perforation geometry}
+  \papersource{Fig. 7a and 7d. \licensefig}
   \begin{columns}[onlytextwidth,c]
     \begin{column}{.51\textwidth}
       \includegraphics[width=\linewidth,trim=72bp 4bp 72bp 69bp,clip]{assets/Double_square_Temperature_8V.png}
       \figtext{Reconstructed gripper with two rows of square holes.}
       \vspace{3mm}
-      We compared a plain arm with one or two rows of square or circular holes.
+      We compared plain arms with four perforated designs. Each row contains 24 holes at a 10~\um{} pitch.
     \end{column}
     \begin{column}{.43\textwidth}
       \topic{One row of square holes}
@@ -42,6 +42,6 @@
     \end{column}
   \end{columns}
   \vspace{3mm}
-  \small Each row has 24 holes at a 10~\um{} pitch. A 5~\um{} square and a circle of radius 2.82~\um{} each remove about 25~\um$^2$.
+  A 5~\um{} square and a circle of radius 2.82~\um{} each remove about 25~\um$^2$.
   \note{The two examples on the right show the perforation layouts on the hot arm. We reconstructed the offsets and pad layout from the drawings. The total hot arm length is 400 micrometres, including the gripping extension. Source for the layout drawings is Pour et al., Fig. 7, CC BY 4.0.}
 \end{frame}

@@ -29,7 +29,7 @@ For automatic rebuilding after each save, start `latexmk -pvc` and leave it runn
 
 - Set the team names in `\author{}` in [presentation.tex](presentation.tex). This file also controls the slide order.
 - Edit the relevant file in [slides/](slides/). Timing suggestions are in comments. Each frame has a `\note{...}` for the presenter. These notes are hidden in the projected PDF.
-- Copy a complete frame from [slides/template.tex](slides/template.tex) into a section for a new slide. The template file is excluded from the talk. The [Beamer theme](beamerthemeGripper.sty) controls the fonts, colours, title page and source line.
+- Copy a complete frame from [slides/template.tex](slides/template.tex) into a section for a new slide. The template file is excluded from the talk. The [Beamer theme](beamerthemeGripper.sty) leaves the footer blank by default. Use `\papersource{Table 4.}` only for material from the paper.
 - Keep figures in [assets/](assets/) and numerical inputs in [data/](data/). Use paths relative to the repository root.
 - The voltage plots read `data/Sweep_1_to_8V.csv` directly. The summary tables are editable LaTeX. If you replace results, update the matching tables and text as well.
 

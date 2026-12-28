@@ -1,7 +1,7 @@
 % 4:15--6:30. Read the original voltage sweep directly from the exported CSV.
 \pgfplotsset{
   sweep/.style={
-    width=\linewidth,height=4.55cm,
+    width=\linewidth,height=5.1cm,
     xlabel={Applied voltage (V)},xmin=.8,xmax=8.2,xtick={1,...,8},ymin=0,
     axis lines*=left,axis line style={draw=Grid},tick style={draw=none},
     ymajorgrids,major grid style={draw=Grid,thin},
@@ -22,8 +22,7 @@
   \end{axis}
   \end{tikzpicture}%
 }
-\begin{frame}{Voltage sweep for plain and perforated arms}
-  \credit{COMSOL voltage sweep, 1--8 V. The temperature is the mean over the upper tip face.}
+\begin{frame}{Stationary voltage sweep}
   \centering
   {\small\textbf{\(\bullet\) Plain arms}\qquad\textcolor{Teal}{\textbf{\(\blacksquare\) Two rows of square holes}}}\par
   \vspace{2mm}
@@ -33,17 +32,15 @@
       \sweepplot{opening_increase_um}{12}{0,3,6,9,12}
     \end{column}
     \begin{column}{.48\textwidth}
-      \centering\textbf{Upper tip temperature (\degC)}\par
+      \centering\textbf{Mean upper tip temperature (\degC)}\par
       \sweepplot{upper_tip_C}{1000}{0,250,500,750,1000}
     \end{column}
   \end{columns}
-  \vspace{1.8mm}
-  \point{At 8 V, the holes add 1.12~\um{} of travel and cool the upper tip by 252~\degC.}
   \note{The solid points are the eight saved stationary results for each design. The temperature difference is 978.37 minus 726.25 degrees Celsius. Relative travel gains refer to the increase in opening, excluding the gap at rest. Source is the gripper sweep CSV, patterns 0 and 3.}
 \end{frame}
 
-\begin{frame}{Comparison with the published results at 8 V}
-  \credit{\paperlink, Table 4. \quad Gripper comparison at 8 V on the nominal meshes.}
+\begin{frame}{Comparison with published results at 8 V}
+  \papersource{Table 4.}
   \begin{center}
     \resultsfont
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
@@ -61,7 +58,6 @@
     \end{tabular*}
   \end{center}
   \vspace{2mm}
-  \topic{The model reproduces the ranking for travel and temperature.}
-  Across all five designs, the largest absolute travel error is 2.38\%. Upper tip temperatures differ by at most 8.68~\degC.
+  Both studies ranked the five designs in the same order for travel and tip temperature. The largest differences were 2.38\% in travel and 8.68~\degC{} in temperature.
   \note{Each error is the model value minus the paper value divided by the paper value. The double square design has a total gap of 21.010 micrometres compared with 21.240 in the paper. Counting the 10 micrometre initial gap reduces the relative error from 2.04 to 1.08 percent. These are simulation-to-simulation comparisons. Source is Table4 comparison at 8 V.}
 \end{frame}

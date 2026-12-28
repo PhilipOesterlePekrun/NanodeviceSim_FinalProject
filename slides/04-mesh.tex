@@ -1,37 +1,34 @@
 % 6:30--9:10. Distinguish the gripper from its isolated actuator.
-\begin{frame}{The peak stress depends on mesh size}
-  \credit{Inset from \paperlink, Fig. 19. \licensefig\quad Table from our mesh study.}
+\begin{frame}{Mesh sensitivity of the gripper}
+  \papersource{Fig. 19 (detail). \licensefig}
   \begin{columns}[onlytextwidth,c]
-    \begin{column}{.36\textwidth}
+    \begin{column}{.31\textwidth}
       \centering
       \includegraphics[height=3.35cm]{assets/paper-stress.png}
       \par\figtext{Published stress field near the fixed beam roots.}
     \end{column}
-    \begin{column}{.60\textwidth}
+    \begin{column}{.66\textwidth}
       \topic{Two rows of square holes at 8 V}
       \vspace{2mm}
       {\resultsfont
-      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
         \toprule
-        Mesh & Finer & Extra fine \\
+        Mesh & Finer & Extra fine & Change \\
         \midrule
-        Tetrahedra & 13,393 & 26,660 \\
-        Travel (\um) & 11.010 & 11.044 \\
-        Upper tip (\degC) & 726.25 & 721.30 \\
-        Peak stress (GPa) & 1.878 & 2.434 \\
+        Tetrahedra & 13,393 & 26,660 & $+99.1\%$ \\
+        Travel (\um) & 11.010 & 11.044 & $+0.30\%$ \\
+        Upper tip (\degC) & 726.25 & 721.30 & $-4.96$~K \\
+        Peak stress (GPa) & 1.878 & 2.434 & $+29.6\%$ \\
         \bottomrule
       \end{tabular*}}
     \end{column}
   \end{columns}
   \vspace{4mm}
-  \point{Travel changed by 0.30\%. \textcolor{Rust}{Peak stress rose by 29.6\%.}}
-  \vspace{1.5mm}
-  The maximum occurs at a sharp corner. On the 13,393-element mesh, sampling at integration points reduced the reported peak from 1.878 to 1.587~GPa.
+  The maximum von Mises stress occurs at a sharp corner. On the 13,393-element mesh, the peak was 1.878~GPa under the default evaluation and 1.587~GPa at integration points.
   \note{The sharp constraint can produce a local stress singularity. These two meshes do not establish peak convergence. The plain gripper showed a similar shift, from 2.267 to 2.948 GPa. The inset is the double square detail from Pour et al., Figure 19, CC BY 4.0. The comparison uses our gripper mesh and stress sampling CSV files.}
 \end{frame}
 
-\begin{frame}{Mesh sensitivity of a single actuator}
-  \credit{Actuator 2 at 8 V. \quad Nine mesh strategies from our actuator study. Images from Model and Validation, p. 3.}
+\begin{frame}{Mesh sensitivity of actuator 2 at 8 V}
   \includegraphics[width=\linewidth]{assets/actuator-meshes.png}
   \par\vspace{1mm}
   \makebox[\linewidth]{%
@@ -42,8 +39,8 @@
   \par\vspace{5mm}
   \begin{columns}[onlytextwidth,T]
     \begin{column}{.45\textwidth}
-      \topic{Motion across nine meshes}
-      The tip displacement ranged from 3.070 to 3.086~\um{}, a spread of about 0.5\%.
+      \topic{Tip displacement}
+      Across nine meshes, the tip displacement ranged from 3.070 to 3.086~\um{}, a spread of about 0.5\%.
     \end{column}
     \begin{column}{.49\textwidth}
       \topic{Stress at the fixed ends}
