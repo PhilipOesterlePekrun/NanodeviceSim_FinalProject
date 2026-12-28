@@ -1,23 +1,391 @@
 \documentclass[aspectratio=169,11pt]{beamer}
-\usetheme{Gripper}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{sourcesanspro.sty}{\usepackage[default]{sourcesanspro}}{\usepackage[scaled=.91]{helvet}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{etoolbox}
+
+\definecolor{Ink}{HTML}{142F47}
+\definecolor{Teal}{HTML}{00766F}
+\definecolor{Rust}{HTML}{B33C17}
+\definecolor{Muted}{HTML}{4B6477}
+\definecolor{Grid}{HTML}{C8D6DC}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{frametitle}{fg=Ink}
+\setbeamercolor{alerted text}{fg=Rust}
+\setbeamercolor{footline}{fg=Muted}
+\setbeamerfont{frametitle}{size=\fontsize{18.5}{21.5},series=\bfseries}
+\setbeamerfont{footline}{size=\fontsize{7.2}{8.2}}
+\setbeamersize{text margin left=8.5mm,text margin right=8.5mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\small\textbullet}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\vspace{5mm}%
+  \usebeamerfont{frametitle}\insertframetitle\par\vspace{1mm}}
+% Only cite published figures and comparison data requested by a frame.
+\newcommand{\currentsource}{}
+\newcommand{\papersource}[1]{\gdef\currentsource{\paperlink, #1}}
+\BeforeBeginEnvironment{frame}{\gdef\currentsource{}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{\hskip8.5mm%
+    \usebeamerfont{footline}\usebeamercolor[fg]{footline}\strut\currentsource\hfil}%
+  \vskip3.2mm}
+\setbeamertemplate{title page}{%
+  \begin{columns}[onlytextwidth,c]
+    \begin{column}{.49\textwidth}
+      {\fontsize{25}{26}\selectfont\bfseries\inserttitle\par}
+      \vspace{5mm}
+      {\small\bfseries\insertauthor\par}
+      {\small\color{Muted}\insertinstitute\par\insertdate\par}
+    \end{column}
+    \begin{column}{.50\textwidth}
+      \includegraphics[width=\linewidth,trim=100bp 4bp 147bp 92bp,clip]{assets/thermal-field.png}
+    \end{column}
+  \end{columns}}
+\newcommand{\topic}[1]{{\bfseries\color{Teal}#1\par}\vspace{.7mm}}
+\newcommand{\figtext}[1]{{\footnotesize\color{Muted}#1\par}}
+\newcommand{\um}{\textmu m}
+\newcommand{\degC}{\textdegree C}
+\newcommand{\paperlink}{\href{https://doi.org/10.3390/app131810140}{Pour et al. (2023)}}
+\newcommand{\licensefig}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\newcommand{\resultsfont}{\fontsize{10.5}{12.5}\selectfont\renewcommand{\arraystretch}{1.2}}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \renewcommand{\appendixname}{Additional results}
 
-% Shared metadata. Add the group names here, separated by \quad.
+% Presentation details
 \title{Electrothermal Microgripper}
 \author{}
 \institute{Tsinghua University}
 \date{30 December 2026}
 
+% The slide text starts below. Copy the empty frame at the end for a new slide.
 \begin{document}
-\input{slides/01-device}
-\input{slides/02-model}
-\input{slides/03-results}
-\input{slides/04-mesh}
-\input{slides/05-conclusion}
+
+% 0:00--2:15. Paper and geometry.
+\begin{frame}[plain,c]
+  \titlepage
+  \note{The cover shows the temperature distribution of our two-row square gripper at 8 V. It comes from page 1 of our model and validation report.}
+\end{frame}
+
+\begin{frame}{Geometry and operating principle}
+  \papersource{Fig. 13. \licensefig}
+  Pour et al. studied how perforations in the hot arms affect jaw travel and tip temperature.
+  \par\vspace{3mm}
+  \begin{columns}[onlytextwidth,c]
+    \begin{column}{.59\textwidth}
+      \includegraphics[width=\linewidth]{assets/paper-geometry.png}
+      \vspace{2mm}
+      \figtext{The two 150~\um{} jaws start 10~\um{} apart.}
+    \end{column}
+    \begin{column}{.37\textwidth}
+      \topic{Electrothermal actuation}
+      In each actuator, the narrow polysilicon arm heats up more than the wider arm.
+      \par\vspace{3mm}
+      The two arms expand by different amounts. The mirrored actuators bend in opposite directions, opening the jaws.
+    \end{column}
+  \end{columns}
+  \note{The original article is Modeling and Design Enhancement of Electrothermal Actuators for Microgripping Applications, by P. Dadash Pour, M. Ghommem and A. Abdelkefi, doi:10.3390/app131810140. The authors used COMSOL 5.6. Figure 13 is reproduced under CC BY 4.0.}
+\end{frame}
+
+\begin{frame}{Perforation geometry}
+  \papersource{Fig. 7a and 7d. \licensefig}
+  \begin{columns}[onlytextwidth,c]
+    \begin{column}{.51\textwidth}
+      \includegraphics[width=\linewidth,trim=72bp 4bp 72bp 69bp,clip]{assets/Double_square_Temperature_8V.png}
+      \figtext{Reconstructed gripper with two rows of square holes.}
+      \vspace{3mm}
+      We compared plain arms with four perforated designs. Each row contains 24 holes at a 10~\um{} pitch.
+    \end{column}
+    \begin{column}{.43\textwidth}
+      \topic{One row of square holes}
+      \includegraphics[width=\linewidth]{assets/paper-single-square.png}
+      \par\vspace{2mm}
+      \topic{Two rows of circular holes}
+      \includegraphics[width=\linewidth]{assets/paper-double-circle.png}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  A 5~\um{} square and a circle of radius 2.82~\um{} each remove about 25~\um$^2$.
+  \note{The two examples on the right show the perforation layouts on the hot arm. We reconstructed the offsets and pad layout from the drawings. The total hot arm length is 400 micrometres, including the gripping extension. Source for the layout drawings is Pour et al., Fig. 7, CC BY 4.0.}
+\end{frame}
+
+% 2:15--4:15. Simulation workflow and calibration.
+\begin{frame}{Coupled model in COMSOL 6.4}
+  \begin{columns}[onlytextwidth,c]
+    \begin{column}{.45\textwidth}
+      \topic{Electric Currents}
+      We varied the voltage on both outer pads from 1 to 8~V in 1~V steps and grounded the central pad.
+      \par\vspace{2.6mm}
+      \topic{Heat Transfer in Solids}
+      Joule heating $Q = \mathbf{J}\cdot\mathbf{E}$ sets the heat input. The surroundings are at 295.15~K.
+      \par\vspace{2.6mm}
+      \topic{Solid Mechanics}
+      Thermal strain $\varepsilon_{\mathrm{th}} = \alpha (T - T_0)$ drives the motion of the jaws.
+    \end{column}
+    \begin{column}{.50\textwidth}
+      \includegraphics[width=\linewidth,trim=10bp 15bp 10bp 15bp,clip]{assets/Double_square_Jaw_Y_8V.png}
+      \figtext{Vertical displacement at 8~V. Red moves up and blue moves down. Outlines show the initial position.}
+      \vspace{2.2mm}
+      \topic{Jaw travel and final gap}
+      $\Delta g = \overline{u}_{y,\mathrm{upper}} - \overline{u}_{y,\mathrm{lower}}$\par
+      $g = g_0 + \Delta g$, \quad $g_0 = 10$~\um
+    \end{column}
+  \end{columns}
+  \note{We ran two stationary studies in COMSOL 6.4, one at 8 V and a voltage sweep. We average vertical displacement over each end face. At 8 V the two means are approximately +5.508 and -5.502 micrometres. Their difference is the extra opening. The final gap also includes the initial clearance. Source is the double square jaw displacement export and Table4 comparison CSV.}
+\end{frame}
+
+\begin{frame}{Thermal and mechanical boundary conditions}
+  \papersource{Table 4.}
+  We tested the double square design at 8~V using the same mesh in all three cases.
+  \par\vspace{1mm}
+  \begin{center}
+    \resultsfont
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+      \toprule
+      Convection & Fixed region & Travel (\um) & Upper tip (\degC) \\
+      \midrule
+      All exposed beam faces & Pad footprints & 4.780 & 88.55 \\
+      Beam faces at $z = 0$ & Pad footprints & 9.698 & 726.25 \\
+      \textcolor{Teal}{\textbf{Beam faces at $z = 0$}} & \textcolor{Teal}{\textbf{Beam roots}} & \textbf{11.010} & \textbf{726.25} \\
+      \midrule
+      \multicolumn{2}{@{}l}{Published values} & 11.240 & 731.30 \\
+      \bottomrule
+    \end{tabular*}
+  \end{center}
+  \vspace{1mm}
+  \topic{Calibration}
+  We selected the third case using the published 8~V results. We applied $h = 5{,}000$~W/(m$^2$ K) on the cooled faces and insulated the remaining faces.
+  \note{Holding the pad restraints fixed isolates the thermal effect in the first two rows. Changing the restraint in the last two rows alters travel while the temperatures stay the same. We applied the selected conditions to all five designs. The four beam roots are fixed, and the substrate enters through the boundary conditions. Source is Boundary tests at 8 V, pattern 3.}
+\end{frame}
+
+% 4:15--6:30. Read the original voltage sweep directly from the exported CSV.
+\pgfplotsset{
+  sweep/.style={
+    width=\linewidth,height=5.1cm,
+    xlabel={Applied voltage (V)},xmin=.8,xmax=8.2,xtick={1,...,8},ymin=0,
+    axis lines*=left,axis line style={draw=Grid},tick style={draw=none},
+    ymajorgrids,major grid style={draw=Grid,thin},
+    tick label style={font=\footnotesize,text=Muted},
+    label style={font=\footnotesize,text=Muted},
+    scaled ticks=false,unbounded coords=discard,filter discard warning=false
+  },
+  plaincurve/.style={color=Ink,mark=*,mark size=1.5pt,line width=1.05pt},
+  holecurve/.style={color=Teal,mark=square*,mark size=1.65pt,line width=1.15pt}
+}
+\newcommand{\sweepplot}[3]{%
+  \begin{tikzpicture}
+  \begin{axis}[sweep,ymax=#2,ytick={#3}]
+    \addplot[plaincurve,restrict expr to domain={\thisrow{pattern}}{0:0}]
+      table[x=applied_V,y=#1,col sep=comma]{data/Sweep_1_to_8V.csv};
+    \addplot[holecurve,restrict expr to domain={\thisrow{pattern}}{3:3}]
+      table[x=applied_V,y=#1,col sep=comma]{data/Sweep_1_to_8V.csv};
+  \end{axis}
+  \end{tikzpicture}%
+}
+\begin{frame}{Stationary voltage sweep}
+  \centering
+  {\small\textbf{\(\bullet\) Plain arms}\qquad\textcolor{Teal}{\textbf{\(\blacksquare\) Two rows of square holes}}}\par
+  \vspace{2mm}
+  \begin{columns}[onlytextwidth,T]
+    \begin{column}{.48\textwidth}
+      \centering\textbf{Jaw travel (\um)}\par
+      \sweepplot{opening_increase_um}{12}{0,3,6,9,12}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \centering\textbf{Mean upper tip temperature (\degC)}\par
+      \sweepplot{upper_tip_C}{1000}{0,250,500,750,1000}
+    \end{column}
+  \end{columns}
+  \note{The solid points are the eight saved stationary results for each design. The temperature difference is 978.37 minus 726.25 degrees Celsius. Relative travel gains refer to the increase in opening, excluding the gap at rest. Source is the gripper sweep CSV, patterns 0 and 3.}
+\end{frame}
+
+\begin{frame}{Comparison with published results at 8 V}
+  \papersource{Table 4.}
+  \begin{center}
+    \resultsfont
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+      \toprule
+      & \multicolumn{3}{c}{\textbf{Jaw travel (\um)}} & \multicolumn{2}{c}{\textbf{Upper tip (\degC)}} \\
+      \cmidrule(lr){2-4}\cmidrule(l){5-6}
+      Hole pattern & Paper & Model & Error & Paper & Model \\
+      \midrule
+      Plain & 9.885 & 9.892 & $+0.07\%$ & 978.29 & 978.37 \\
+      Single square & 10.707 & 10.453 & $-2.38\%$ & 867.01 & 858.81 \\
+      Single circular & 10.685 & 10.435 & $-2.34\%$ & 871.22 & 862.54 \\
+      \textcolor{Teal}{\textbf{Double square}} & 11.240 & \textcolor{Teal}{\textbf{11.010}} & $-2.04\%$ & 731.30 & \textcolor{Teal}{\textbf{726.25}} \\
+      Double circular & 11.176 & 10.964 & $-1.90\%$ & 739.71 & 733.67 \\
+      \bottomrule
+    \end{tabular*}
+  \end{center}
+  \vspace{2mm}
+  Both studies ranked the five designs in the same order for travel and tip temperature. The largest differences were 2.38\% in travel and 8.68~\degC{} in temperature.
+  \note{Each error is the model value minus the paper value divided by the paper value. The double square design has a total gap of 21.010 micrometres compared with 21.240 in the paper. Counting the 10 micrometre initial gap reduces the relative error from 2.04 to 1.08 percent. These are simulation-to-simulation comparisons. Source is Table4 comparison at 8 V.}
+\end{frame}
+
+% 6:30--9:10. Distinguish the gripper from its isolated actuator.
+\begin{frame}{Mesh sensitivity of the gripper}
+  \papersource{Fig. 19 (detail). \licensefig}
+  \begin{columns}[onlytextwidth,c]
+    \begin{column}{.31\textwidth}
+      \centering
+      \includegraphics[height=3.35cm]{assets/paper-stress.png}
+      \par\figtext{Published stress field near the fixed beam roots.}
+    \end{column}
+    \begin{column}{.66\textwidth}
+      \topic{Two rows of square holes at 8 V}
+      \vspace{2mm}
+      {\resultsfont
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+        \toprule
+        Mesh & Finer & Extra fine & Change \\
+        \midrule
+        Tetrahedra & 13,393 & 26,660 & $+99.1\%$ \\
+        Travel (\um) & 11.010 & 11.044 & $+0.30\%$ \\
+        Upper tip (\degC) & 726.25 & 721.30 & $-4.96$~K \\
+        Peak stress (GPa) & 1.878 & 2.434 & $+29.59\%$ \\
+        \textcolor{Teal}{\textbf{Strain energy (nJ)}} & 2.285 & 2.222 & \textcolor{Teal}{$-2.77\%$} \\
+        \bottomrule
+      \end{tabular*}}
+    \end{column}
+  \end{columns}
+  \vspace{4mm}
+  The von Mises stress peaks at a sharp corner of the fixed beam root. Total elastic strain energy $U = \int_{\Omega} W_{\mathrm{s}} \mathrm{d}V$ includes contributions from the entire gripper.
+  \note{We evaluated solid.Ws_tot on each saved 8 V solution and checked the result by integrating solid.Ws over the volume. The reported peak stress on the Finer mesh was 1.878 GPa under default evaluation and 1.587 GPa at integration points. The sharp constraint can produce a local stress singularity. Two meshes do not establish convergence. The plain gripper showed a similar contrast, with energy changing by -2.58 percent and peak stress by +30.08 percent. The inset is from Pour et al., Fig. 19, CC BY 4.0. All numbers are from our models.}
+\end{frame}
+
+\begin{frame}{Mesh sensitivity of actuator 2 at 8 V}
+  \includegraphics[width=\linewidth]{assets/actuator-meshes.png}
+  \par\vspace{1mm}
+  \makebox[\linewidth]{%
+    \makebox[.25\linewidth]{\footnotesize Free tetrahedra}%
+    \makebox[.25\linewidth]{\footnotesize Root refinement}%
+    \makebox[.25\linewidth]{\footnotesize Swept prisms}%
+    \makebox[.25\linewidth]{\footnotesize Swept hexahedra}}
+  \par\vspace{3mm}
+  \topic{Local refinement at the fixed beam roots}
+  {\resultsfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Size limit & Tip motion (\um) & Peak stress (GPa) & Strain energy (nJ) \\
+    \midrule
+    1.50~\um & 3.0824 & 2.056 & 0.5620 \\
+    0.75~\um & 3.0820 & 3.060 & 0.5479 \\
+    \midrule
+    Change & $-0.01\%$ & $+48.78\%$ & \textcolor{Teal}{$-2.51\%$} \\
+    \bottomrule
+  \end{tabular*}}
+  \note{The images show the four mesh families. The table isolates one change, halving the maximum tetrahedron size at the two fixed ends. Across all nine meshes the actuator tip displacement ranged from 3.070 to 3.086 micrometres. Here the displacement is the magnitude for a single actuator. The peak is the maximum von Mises stress. U includes the entire actuator. Source data are in All meshes and Mesh changes at 8 V.}
+\end{frame}
+
+% 9:10--10:00. Close before the appendix.
+\begin{frame}{Conclusions}
+  At 8~V, the gripper with two rows of square holes had the largest final gap and the lowest mean tip temperature of the five designs.
+  \par\vspace{3mm}
+  \begin{center}
+    \resultsfont
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+      \toprule
+      Quantity & Plain arms & Two rows of square holes & Change \\
+      \midrule
+      Final gap (\um) & 19.89 & 21.01 & $+1.12$~\um \\
+      Upper tip (\degC) & 978.4 & 726.3 & $-252.1$~K \\
+      Strain energy (nJ) & 3.581 & 2.285 & $-1.296$~nJ \\
+      \bottomrule
+    \end{tabular*}
+  \end{center}
+  \vspace{3mm}
+  \topic{Limitations}
+  Mesh refinement changed strain energy by less than 3\% for both grippers. The peak stress changed by about 30\%, so a local strength margin remains uncertain.
+  \note{The table compares two designs on their nominal meshes. The percentages below it compare each design with its own extra-fine mesh. The 8 V data also informed the choice of boundary conditions. The paper reports the lowest peak stress for two rows of circular holes. Our nominal mesh reverses that ranking. A global energy comparison cannot determine local failure.}
+\end{frame}
 
 % Optional material for questions after the ten-minute talk.
 \appendix
-\input{slides/backup}
+% Extra detail for the discussion. Move a frame above \appendix to include it in the talk.
+\begin{frame}{Material properties and geometry}
+  \begin{columns}[onlytextwidth,T]
+    \begin{column}{.47\textwidth}
+      \topic{Polysilicon properties}
+      {\small\renewcommand{\arraystretch}{1.2}
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+        Young's modulus & 170 GPa \\
+        Poisson's ratio & 0.28 \\
+        Expansion coefficient & $2.6\times10^{-6}$ K$^{-1}$ \\
+        Electrical conductivity & 2,500 S/m \\
+        Thermal conductivity & 146 W/(m K) \\
+      \end{tabular*}}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \topic{Geometry and restraints}
+      \small The 400~\um{} hot arm includes a 150~\um{} jaw extension. The cold arm measures 200 by 30~\um{} in plan. The device is 25~\um{} thick.
+      \par\vspace{2mm}
+      We fixed four beam roots and applied convection at $z = 0$.
+    \end{column}
+  \end{columns}
+  \vspace{5mm}
+  \topic{Reference}
+  \small P. Dadash Pour, M. Ghommem and A. Abdelkefi (2023). \emph{Modeling and Design Enhancement of Electrothermal Actuators for Microgripping Applications.} Applied Sciences, 13(18), 10140. \href{https://doi.org/10.3390/app131810140}{\textcolor{Teal}{doi.org/10.3390/app131810140}}
+  \note{The anchor layout and hole offsets were reconstructed from the drawings. Our model uses COMSOL 6.4 and the paper uses 5.6. Source is Model and Validation, page 2.}
+\end{frame}
+
+\begin{frame}{Transient actuator response at 8 V}
+  \papersource{Table 3.}
+  We applied an 8~V step to each actuator with and without a single row of square holes.
+  \begin{center}
+    \resultsfont
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+      \toprule
+      & & \multicolumn{2}{c}{Rise time (ms)} & \multicolumn{2}{c}{Settling time (ms)} \\
+      \cmidrule(lr){3-4}\cmidrule(l){5-6}
+      Actuator & Pattern & Paper & Model & Paper & Model \\
+      \midrule
+      1 & Plain & 0.693 & 0.744 & 5.83 & 6.25 \\
+      1 & Single square & 0.511 & 0.555 & 0.88 & 1.10 \\
+      2 & Plain & 0.628 & 0.639 & 3.62 & 5.50 \\
+      2 & Single square & 0.553 & 0.606 & 0.99 & 1.15 \\
+      \bottomrule
+    \end{tabular*}
+  \end{center}
+  \vspace{2mm}
+  We measured rise time between 10\% and 90\% of final displacement. Settling time uses a 2\% band and depends on the saved time samples.
+  \note{These runs concern single actuators. The gripper sweep is stationary. Rise and settling times come from our Table3 response CSV.}
+\end{frame}
+
+\begin{frame}{Mesh refinement at 8 V}
+  \topic{Grippers (Finer to Extra fine)}
+  {\small\renewcommand{\arraystretch}{1.02}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    Design & Travel & Peak von Mises stress & Strain energy \\
+    \midrule
+    Plain & $-0.11\%$ & $+30.08\%$ & $-2.58\%$ \\
+    Double square & $+0.30\%$ & $+29.59\%$ & $-2.77\%$ \\
+    \bottomrule
+  \end{tabular*}}
+  \par\vspace{3mm}
+  \topic{Unperforated actuators}
+  {\small\renewcommand{\arraystretch}{1.02}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    & \multicolumn{2}{c}{Peak von Mises stress} & \multicolumn{2}{c}{Strain energy} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Refinement & Actuator 1 & Actuator 2 & Actuator 1 & Actuator 2 \\
+    \midrule
+    Tetrahedra, Fine to Finer & $+6.07\%$ & $+5.91\%$ & $-2.29\%$ & $-2.21\%$ \\
+    Tetrahedra, Finer to Extra fine & $+21.35\%$ & $+21.71\%$ & $-3.69\%$ & $-3.63\%$ \\
+    Roots, 1.50 to 0.75~\um & $+46.07\%$ & $+48.78\%$ & $-2.68\%$ & $-2.51\%$ \\
+    Prisms, 6 to 10 layers & $+18.66\%$ & $+18.83\%$ & $-8.67\%$ & $-8.67\%$ \\
+    Hexahedra, 6 to 10 layers & $+22.48\%$ & $+22.61\%$ & $-6.03\%$ & $-5.85\%$ \\
+    \bottomrule
+  \end{tabular*}}
+  \note{Each change is relative to the first mesh in its pair. The two swept-mesh comparisons change both layer count and in-plane size. The absolute relative change in energy was smaller than the change in peak stress in each pair. The size of the energy change still depends on the refinement strategy. Source is Mesh changes at 8 V.}
+\end{frame}
+
+% Blank slide template. Copy this frame to the desired position in the talk.
+\begin{frame}{}
+  % Add the title between the braces above and the content here.
+\end{frame}
+
 \end{document}

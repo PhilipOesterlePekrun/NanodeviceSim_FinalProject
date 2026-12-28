@@ -1,6 +1,6 @@
 # Electrothermal microgrippers
 
-A ten-minute LaTeX Beamer presentation for *Numerical Simulation of Physical Nanodevices and Microsystems*, Tsinghua University, 30 December 2026. The ten main slides compare our COMSOL 6.4 reconstruction with the paper. Three backup slides cover model inputs, transient actuator tests and mesh refinement.
+A ten-minute LaTeX Beamer presentation for *Numerical Simulation of Physical Nanodevices and Microsystems*, Tsinghua University, 30 December 2026. The ten main slides compare our COMSOL 6.4 reconstruction with the paper. Three backup slides cover model inputs, transient actuator tests and mesh refinement. The final slide is a blank template.
 
 ## First build
 
@@ -27,9 +27,9 @@ For automatic rebuilding after each save, start `latexmk -pvc` and leave it runn
 
 ## Editing the talk
 
-- Set the team names in `\author{}` in [presentation.tex](presentation.tex). This file also controls the slide order.
-- Edit the relevant file in [slides/](slides/). Timing suggestions are in comments. Each frame has a `\note{...}` for the presenter. These notes are hidden in the projected PDF.
-- Copy a complete frame from [slides/template.tex](slides/template.tex) into a section for a new slide. The template file is excluded from the talk. The [Beamer theme](beamerthemeGripper.sty) leaves the footer blank by default. Use `\papersource{Table 4.}` only for material from the paper.
+- Edit [presentation.tex](presentation.tex). It contains all slides, speaker notes and formatting. Set the team names in `\author{}`.
+- To add a slide, copy the blank frame at the end of the file to the desired position. Put the title in the empty braces after `\begin{frame}`. The main talk ends at `\appendix`.
+- Use `\note{...}` for speaker notes, which are hidden in the PDF. Footers are blank by default. Use `\papersource{Table 4.}` only for material from the paper.
 - Keep figures in [assets/](assets/) and numerical inputs in [data/](data/). Use paths relative to the repository root.
 - The voltage plots read `data/Sweep_1_to_8V.csv` directly. The summary tables are editable LaTeX. If you replace results, update the matching tables and text as well.
 
@@ -37,7 +37,7 @@ For example, after changing the results section, run the following.
 
 ```sh
 latexmk
-git add slides/03-results.tex
+git add presentation.tex
 git commit -m "Update the gripper comparison"
 git pull --rebase
 git push
