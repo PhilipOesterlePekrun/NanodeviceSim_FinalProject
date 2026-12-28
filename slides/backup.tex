@@ -47,3 +47,31 @@
   We measured rise time between 10\% and 90\% of final displacement. Settling time uses a 2\% band and depends on the saved time samples.
   \note{These runs concern single actuators. The gripper sweep is stationary. Rise and settling times come from our Table3 response CSV.}
 \end{frame}
+
+\begin{frame}{Mesh refinement at 8 V}
+  \topic{Grippers (Finer to Extra fine)}
+  {\small\renewcommand{\arraystretch}{1.02}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    Design & Travel & Peak von Mises stress & Strain energy \\
+    \midrule
+    Plain & $-0.11\%$ & $+30.08\%$ & $-2.58\%$ \\
+    Double square & $+0.30\%$ & $+29.59\%$ & $-2.77\%$ \\
+    \bottomrule
+  \end{tabular*}}
+  \par\vspace{3mm}
+  \topic{Unperforated actuators}
+  {\small\renewcommand{\arraystretch}{1.02}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    & \multicolumn{2}{c}{Peak von Mises stress} & \multicolumn{2}{c}{Strain energy} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Refinement & Actuator 1 & Actuator 2 & Actuator 1 & Actuator 2 \\
+    \midrule
+    Tetrahedra, Fine to Finer & $+6.07\%$ & $+5.91\%$ & $-2.29\%$ & $-2.21\%$ \\
+    Tetrahedra, Finer to Extra fine & $+21.35\%$ & $+21.71\%$ & $-3.69\%$ & $-3.63\%$ \\
+    Roots, 1.50 to 0.75~\um & $+46.07\%$ & $+48.78\%$ & $-2.68\%$ & $-2.51\%$ \\
+    Prisms, 6 to 10 layers & $+18.66\%$ & $+18.83\%$ & $-8.67\%$ & $-8.67\%$ \\
+    Hexahedra, 6 to 10 layers & $+22.48\%$ & $+22.61\%$ & $-6.03\%$ & $-5.85\%$ \\
+    \bottomrule
+  \end{tabular*}}
+  \note{Each change is relative to the first mesh in its pair. The two swept-mesh comparisons change both layer count and in-plane size. The absolute relative change in energy was smaller than the change in peak stress in each pair. The size of the energy change still depends on the refinement strategy. Source is Mesh changes at 8 V.}
+\end{frame}

@@ -18,14 +18,15 @@
         Tetrahedra & 13,393 & 26,660 & $+99.1\%$ \\
         Travel (\um) & 11.010 & 11.044 & $+0.30\%$ \\
         Upper tip (\degC) & 726.25 & 721.30 & $-4.96$~K \\
-        Peak stress (GPa) & 1.878 & 2.434 & $+29.6\%$ \\
+        Peak stress (GPa) & 1.878 & 2.434 & $+29.59\%$ \\
+        \textcolor{Teal}{\textbf{Strain energy (nJ)}} & 2.285 & 2.222 & \textcolor{Teal}{$-2.77\%$} \\
         \bottomrule
       \end{tabular*}}
     \end{column}
   \end{columns}
   \vspace{4mm}
-  The maximum von Mises stress occurs at a sharp corner. On the 13,393-element mesh, the peak was 1.878~GPa under the default evaluation and 1.587~GPa at integration points.
-  \note{The sharp constraint can produce a local stress singularity. These two meshes do not establish peak convergence. The plain gripper showed a similar shift, from 2.267 to 2.948 GPa. The inset is the double square detail from Pour et al., Figure 19, CC BY 4.0. The comparison uses our gripper mesh and stress sampling CSV files.}
+  The von Mises stress peaks at a sharp corner of the fixed beam root. Total elastic strain energy $U = \int_{\Omega} W_{\mathrm{s}} \mathrm{d}V$ includes contributions from the entire gripper.
+  \note{We evaluated solid.Ws_tot on each saved 8 V solution and checked the result by integrating solid.Ws over the volume. The reported peak stress on the Finer mesh was 1.878 GPa under default evaluation and 1.587 GPa at integration points. The sharp constraint can produce a local stress singularity. Two meshes do not establish convergence. The plain gripper showed a similar contrast, with energy changing by -2.58 percent and peak stress by +30.08 percent. The inset is from Pour et al., Fig. 19, CC BY 4.0. All numbers are from our models.}
 \end{frame}
 
 \begin{frame}{Mesh sensitivity of actuator 2 at 8 V}
@@ -36,16 +37,18 @@
     \makebox[.25\linewidth]{\footnotesize Root refinement}%
     \makebox[.25\linewidth]{\footnotesize Swept prisms}%
     \makebox[.25\linewidth]{\footnotesize Swept hexahedra}}
-  \par\vspace{5mm}
-  \begin{columns}[onlytextwidth,T]
-    \begin{column}{.45\textwidth}
-      \topic{Tip displacement}
-      Across nine meshes, the tip displacement ranged from 3.070 to 3.086~\um{}, a spread of about 0.5\%.
-    \end{column}
-    \begin{column}{.49\textwidth}
-      \topic{Stress at the fixed ends}
-      Halving the local element size limit from 1.50 to 0.75~\um{} raised the peak from 2.06 to 3.06~GPa.
-    \end{column}
-  \end{columns}
-  \note{This is a separate sensitivity test on one plain actuator. Its tip displacement magnitude is different from the two-jaw opening. The four examples show the mesh families. Both element type and size vary. For the root comparison only the local limit changes. Data are in All meshes, actuator 2, 8 V.}
+  \par\vspace{3mm}
+  \topic{Local refinement at the fixed beam roots}
+  {\resultsfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Size limit & Tip motion (\um) & Peak stress (GPa) & Strain energy (nJ) \\
+    \midrule
+    1.50~\um & 3.0824 & 2.056 & 0.5620 \\
+    0.75~\um & 3.0820 & 3.060 & 0.5479 \\
+    \midrule
+    Change & $-0.01\%$ & $+48.78\%$ & \textcolor{Teal}{$-2.51\%$} \\
+    \bottomrule
+  \end{tabular*}}
+  \note{The images show the four mesh families. The table isolates one change, halving the maximum tetrahedron size at the two fixed ends. Across all nine meshes the actuator tip displacement ranged from 3.070 to 3.086 micrometres. Here the displacement is the magnitude for a single actuator. The peak is the maximum von Mises stress. U includes the entire actuator. Source data are in All meshes and Mesh changes at 8 V.}
 \end{frame}
