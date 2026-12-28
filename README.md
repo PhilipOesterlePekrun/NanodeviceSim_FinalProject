@@ -4,10 +4,10 @@ A ten-minute LaTeX Beamer presentation for *Numerical Simulation of Physical Nan
 
 ## First build
 
-Use a GitHub account with access to this private repository. With a GitHub SSH key configured, run the following in a terminal.
+Anyone can clone and build the slides without signing in. Pushing changes requires write access.
 
 ```sh
-git clone git@github.com:PhilipOesterlePekrun/NanodeviceSim_FinalProject.git
+git clone https://github.com/PhilipOesterlePekrun/NanodeviceSim_FinalProject.git
 cd NanodeviceSim_FinalProject
 latexmk
 ```
