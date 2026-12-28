@@ -1,0 +1,54 @@
+% 6:30--9:10. Distinguish the gripper from its isolated actuator.
+\begin{frame}{The peak stress depends on mesh size}
+  \credit{Inset from \paperlink, Fig. 19. \licensefig\quad Table from our mesh study.}
+  \begin{columns}[onlytextwidth,c]
+    \begin{column}{.36\textwidth}
+      \centering
+      \includegraphics[height=3.35cm]{assets/paper-stress.png}
+      \par\figtext{Published stress field near the fixed beam roots.}
+    \end{column}
+    \begin{column}{.60\textwidth}
+      \topic{Two rows of square holes at 8 V}
+      \vspace{2mm}
+      {\resultsfont
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+        \toprule
+        Mesh & Finer & Extra fine \\
+        \midrule
+        Tetrahedra & 13,393 & 26,660 \\
+        Travel (\um) & 11.010 & 11.044 \\
+        Upper tip (\degC) & 726.25 & 721.30 \\
+        Peak stress (GPa) & 1.878 & 2.434 \\
+        \bottomrule
+      \end{tabular*}}
+    \end{column}
+  \end{columns}
+  \vspace{4mm}
+  \point{Travel changed by 0.30\%. \textcolor{Rust}{Peak stress rose by 29.6\%.}}
+  \vspace{1.5mm}
+  The maximum occurs at a sharp corner. On the 13,393-element mesh, sampling at integration points reduced the reported peak from 1.878 to 1.587~GPa.
+  \note{The sharp constraint can produce a local stress singularity. These two meshes do not establish peak convergence. The plain gripper showed a similar shift, from 2.267 to 2.948 GPa. The inset is the double square detail from Pour et al., Figure 19, CC BY 4.0. The comparison uses our gripper mesh and stress sampling CSV files.}
+\end{frame}
+
+\begin{frame}{Mesh sensitivity of a single actuator}
+  \credit{Actuator 2 at 8 V. \quad Nine mesh strategies from our actuator study. Images from Model and Validation, p. 3.}
+  \includegraphics[width=\linewidth]{assets/actuator-meshes.png}
+  \par\vspace{1mm}
+  \makebox[\linewidth]{%
+    \makebox[.25\linewidth]{\footnotesize Free tetrahedra}%
+    \makebox[.25\linewidth]{\footnotesize Root refinement}%
+    \makebox[.25\linewidth]{\footnotesize Swept prisms}%
+    \makebox[.25\linewidth]{\footnotesize Swept hexahedra}}
+  \par\vspace{5mm}
+  \begin{columns}[onlytextwidth,T]
+    \begin{column}{.45\textwidth}
+      \topic{Motion across nine meshes}
+      The tip displacement ranged from 3.070 to 3.086~\um{}, a spread of about 0.5\%.
+    \end{column}
+    \begin{column}{.49\textwidth}
+      \topic{Stress at the fixed ends}
+      Halving the local element size limit from 1.50 to 0.75~\um{} raised the peak from 2.06 to 3.06~GPa.
+    \end{column}
+  \end{columns}
+  \note{This is a separate sensitivity test on one plain actuator. Its tip displacement magnitude is different from the two-jaw opening. The four examples show the mesh families. Both element type and size vary. For the root comparison only the local limit changes. Data are in All meshes, actuator 2, 8 V.}
+\end{frame}

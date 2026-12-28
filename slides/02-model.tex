@@ -1,0 +1,49 @@
+% 2:15--4:15. Simulation workflow and calibration.
+\begin{frame}{Coupled simulation in COMSOL 6.4}
+  \credit{Stationary studies at 8 V and at 1 V intervals from 1 to 8 V. \quad Model and Validation, pp. 1--2.}
+  \begin{columns}[onlytextwidth,c]
+    \begin{column}{.45\textwidth}
+      \topic{Electric Currents}
+      Both outer pads receive the same voltage. The central pad is grounded.
+      \par\vspace{2.6mm}
+      \topic{Heat Transfer in Solids}
+      Joule heating $Q = \mathbf{J}\cdot\mathbf{E}$ sets the heat input. The surroundings are at 295.15~K.
+      \par\vspace{2.6mm}
+      \topic{Solid Mechanics}
+      Thermal strain $\varepsilon_{\mathrm{th}} = \alpha (T - T_0)$ drives the motion of the jaws.
+    \end{column}
+    \begin{column}{.50\textwidth}
+      \includegraphics[width=\linewidth,trim=10bp 15bp 10bp 15bp,clip]{assets/Double_square_Jaw_Y_8V.png}
+      \figtext{Vertical displacement at 8~V. Red moves up and blue moves down. Outlines show the initial position.}
+      \vspace{2.2mm}
+      \topic{Jaw travel and final gap}
+      $\Delta g = \overline{u}_{y,\mathrm{upper}} - \overline{u}_{y,\mathrm{lower}}$\par
+      $g = g_0 + \Delta g$, \quad $g_0 = 10$~\um
+    \end{column}
+  \end{columns}
+  \note{We average vertical displacement over each end face. At 8 V the two means are approximately +5.508 and -5.502 micrometres. Their difference is the extra opening. The final gap also includes the initial clearance. Source is the double square jaw displacement export and Table4 comparison CSV.}
+\end{frame}
+
+\begin{frame}{Which surfaces lose heat and which stay fixed?}
+  \credit{Double square design at 8 V. \quad Boundary tests and \paperlink, Table 4.}
+  We tested three combinations of cooling and restraint on the same mesh.
+  \par\vspace{3mm}
+  \begin{center}
+    \resultsfont
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+      \toprule
+      Convection & Fixed region & Travel (\um) & Upper tip (\degC) \\
+      \midrule
+      All exposed beam faces & Pad footprints & 4.780 & 88.55 \\
+      Beam faces at $z = 0$ & Pad footprints & 9.698 & 726.25 \\
+      \textcolor{Teal}{\textbf{Beam faces at $z = 0$}} & \textcolor{Teal}{\textbf{Beam roots}} & \textbf{11.010} & \textbf{726.25} \\
+      \midrule
+      \multicolumn{2}{@{}l}{Published values} & 11.240 & 731.30 \\
+      \bottomrule
+    \end{tabular*}
+  \end{center}
+  \vspace{2mm}
+  \topic{We used the published 8 V results to select the third case.}
+  This makes the comparison partly a calibration. We used $h = 5{,}000$~W/(m$^2$ K) on the cooled faces and insulated the remaining faces.
+  \note{Holding the pad restraints fixed isolates the thermal effect in the first two rows. Changing the restraint in the last two rows alters travel while the temperatures stay the same. We applied the selected conditions to all five designs. The four beam roots are fixed, and the substrate enters through the boundary conditions. Source is Boundary tests at 8 V, pattern 3.}
+\end{frame}

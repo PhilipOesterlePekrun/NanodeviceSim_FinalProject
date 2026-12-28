@@ -1,0 +1,50 @@
+% Extra detail for the discussion. Move a frame above \appendix to include it in the talk.
+\begin{frame}{Model inputs and reference paper}
+  \credit{Supplementary material. \quad \paperlink, Table 1 and Section 2.5.}
+  \begin{columns}[onlytextwidth,T]
+    \begin{column}{.47\textwidth}
+      \topic{Polysilicon in the reconstruction}
+      {\small\renewcommand{\arraystretch}{1.2}
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+        Young's modulus & 170 GPa \\
+        Poisson's ratio & 0.28 \\
+        Expansion coefficient & $2.6\times10^{-6}$ K$^{-1}$ \\
+        Electrical conductivity & 2,500 S/m \\
+        Thermal conductivity & 146 W/(m K) \\
+      \end{tabular*}}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \topic{Geometry and restraints}
+      \small The 400~\um{} hot arm includes a 150~\um{} jaw extension. The cold arm measures 200 by 30~\um{} in plan. The device is 25~\um{} thick.
+      \par\vspace{2mm}
+      We fixed four beam roots and applied convection at $z = 0$.
+    \end{column}
+  \end{columns}
+  \vspace{5mm}
+  \small P. Dadash Pour, M. Ghommem and A. Abdelkefi (2023). \emph{Modeling and Design Enhancement of Electrothermal Actuators for Microgripping Applications.} Applied Sciences, 13(18), 10140. \href{https://doi.org/10.3390/app131810140}{\textcolor{Teal}{doi.org/10.3390/app131810140}}
+  \note{The anchor layout and hole offsets were reconstructed from the drawings. Our model uses COMSOL 6.4 and the paper uses 5.6. Source is Model and Validation, page 2.}
+\end{frame}
+
+\begin{frame}{Actuator response to an 8 V step}
+  \credit{Supplementary material. \quad Actuator transient tests and \paperlink, Table 3.}
+  \topic{A single row of square holes shortened the rise time in both actuators.}
+  \vspace{1.5mm}
+  \begin{center}
+    \resultsfont
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+      \toprule
+      & & \multicolumn{2}{c}{Rise time (ms)} & \multicolumn{2}{c}{Settling time (ms)} \\
+      \cmidrule(lr){3-4}\cmidrule(l){5-6}
+      Actuator & Pattern & Paper & Model & Paper & Model \\
+      \midrule
+      1 & Plain & 0.693 & 0.744 & 5.83 & 6.25 \\
+      1 & Single square & 0.511 & 0.555 & 0.88 & 1.10 \\
+      2 & Plain & 0.628 & 0.639 & 3.62 & 5.50 \\
+      2 & Single square & 0.553 & 0.606 & 0.99 & 1.15 \\
+      \bottomrule
+    \end{tabular*}
+  \end{center}
+  \vspace{2mm}
+  We measured rise time between 10\% and 90\% of final displacement. Settling time uses a 2\% band and depends on the saved time samples.
+  \note{These runs concern single actuators. The gripper sweep is stationary. Rise and settling times come from our Table3 response CSV.}
+\end{frame}
