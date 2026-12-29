@@ -11,7 +11,7 @@ With **four speakers**, take one section each. With **three speakers**, use slid
 | Paper summary | 1–3 | 0:00–2:30 | Trace the narrow arm and point out the four hole patterns. |
 | Simulation workflow | 4–6 | 2:30–5:00 | Use the signed jaw displacements to calculate travel and final gap. |
 | Results comparison | 7–9 | 5:00–7:30 | Compare the two curves, then show where the stress ranking changes. |
-| Critical analysis | 10–12 | 7:30–10:00 | Explain the calibration and the limits of the mesh study. |
+| Critical analysis | 10–12 | 7:30–10:00 | Separate the effects of cooling and support location, then explain the differences from the paper. |
 
 Leave time for the audience to read the tables. On slide 8, focus on the highlighted design. On slide 11, compare the percentage changes in travel, stress and energy. Finish on slide 12.
 
@@ -37,11 +37,11 @@ In the paper, two rows of squares gave the greatest opening and the lowest tip t
 
 We rebuilt the gripper from the published dimensions in COMSOL 6.4. The paper used version 5.6. Each hot arm is 400 micrometres long, including a 150-micrometre gripping extension. The perforations occupy the active portion of the arm. We positioned 24 holes per row at a pitch of ten micrometres. We kept the material model and the external dimensions consistent across the five designs. Some anchor dimensions and offsets had to be inferred from the drawings, so the geometry is an independent reconstruction.
 
-### Slide 5 · Electrical, thermal and mechanical coupling  (3:20–4:15)
+### Slide 5 · Multiphysics: Electrical, thermal and mechanical coupling  (3:20–4:15)
 
-First we applied the same voltage to the two outer pads and grounded the middle pad. The dot product of current density J and electric field E gives the local heat generated per unit volume. The heat-transfer problem then gives the temperature distribution, which drives thermal expansion in the mechanical model.
+A boundary condition tells COMSOL what happens at a surface. We set both outer contacts to eight volts and the centre contact to zero. Current through the arms generates heat. The narrow arm heats up more, so its greater expansion bends the actuator.
 
-The drawing shows the published arrangement. In our selected model, we applied convection to the beam faces at z equal to zero and insulated the other faces. We fixed the four beam roots. The ambient temperature was 295.15 kelvin. The substrate enters through these boundary conditions. Later we will show how much those choices affect the result.
+We let heat escape from the beam undersides by convection. The air is at 295.15 kelvin, about 22 degrees Celsius. The beam itself can get much hotter. We fix all three displacement components at the four junctions where the beams meet the pads. The jaws remain free to move.
 
 ### Slide 6 · Stationary studies and jaw travel  (4:15–5:00)
 
@@ -63,23 +63,43 @@ The stress comparison gives a different ranking. The paper reports the lowest pe
 
 ## 4. Critical analysis
 
-### Slide 10 · Boundary-condition sensitivity  (7:30–8:15)
+### Slide 10 · Thermal and mechanical boundary conditions  (7:30–8:15)
 
-The paper leaves some face selections unspecified. We varied those selections while keeping the double-square geometry, voltage and mesh fixed. Compare the first two rows. Restricting cooling to the bottom faces raises the predicted tip temperature from about 89 to 726 degrees Celsius. Now compare the next two rows. Moving the restraints from the pads to the beam roots increases travel without changing temperature. We chose the last configuration because it matched the publication most closely. This makes agreement at eight volts partly a result of calibration.
+The paper leaves some face selections open to interpretation. We kept the geometry, mesh and voltage fixed. Compare the first two rows. Cooling only the undersides reduces heat loss. The tip rises from 89 to 726 degrees Celsius, and travel roughly doubles.
+
+Now compare rows two and three. Fixing the pad bases lets the pads flex slightly. Clamping the beams directly at their roots removes that flexibility. Travel increases by 1.31 micrometres at the same temperature. We chose the closest match, so the comparison is partly a calibration.
 
 ### Slide 11 · Mesh sensitivity of stress and strain energy  (8:15–9:15)
 
-The authors chose their mesh using displacement and temperature at five volts. We tested stress at eight volts by almost doubling the element count for the double-square gripper. Jaw travel changed by only 0.30 percent. Peak von Mises stress rose by nearly 30 percent. Its maximum lies at a sharp fixed corner, where a finer mesh resolves a more localized stress field.
+The paper chose its mesh using tip motion and temperature at five volts. At eight volts we nearly doubled the number of elements. Travel moved slightly closer to the paper, from 11.010 to 11.044 micrometres. The tip temperature moved farther away, from about five degrees below the paper to ten degrees below. Refining this mesh did not close both gaps.
 
-We also integrated the elastic strain energy density over the entire gripper. Evaluating it on the same saved solutions gave 2.285 and 2.222 nanojoules, a reduction of 2.77 percent. We checked the global value against a volume integral of the energy density. The energy comparison is less sensitive to this refinement, but two meshes cannot demonstrate convergence.
+Peak stress rose by nearly 30 percent at a sharp, fixed corner. Total elastic strain energy integrates the response over the whole gripper and changed by just 2.77 percent. Two meshes are too few to establish convergence.
 
-### Slide 12 · Conclusions and limitations  (9:15–10:00)
+### Slide 12 · Differences from the published results  (9:15–10:00)
 
-For jaw travel and temperature, the original paper and the reconstruction both favour two rows of square holes. At eight volts, the final gap is 21.01 micrometres, compared with 21.24 in the paper. A cooler tip still reaches over 700 degrees Celsius. A specific application would need a separate thermal limit.
+The plain gripper matches almost exactly. All four perforated designs open slightly less and run cooler in our model. That pattern makes the holes a good place to investigate. Small differences in their placement or the mesh around them could change current flow and heating. We cannot isolate a single cause.
 
-For strength, the change in stress ranking and the sensitivity to mesh size prevent a reliable conclusion. A useful next test would be to model the actual corner radius and check stress over a defined region as the mesh is refined.
+Both studies favour two rows of square holes for opening and temperature. Our final gap is 21.01 micrometres versus 21.24 in the paper. For strength, we would need a realistic corner radius and further local refinement.
 
 ## Likely questions
+
+**What is a boundary condition in this model?**
+
+It specifies what happens on a selected face. The outer contacts receive the applied voltage and the middle contact is at zero volts. A cooled face loses heat by convection. A fixed face cannot move in any direction. These choices answer three different questions about the electrical, thermal and mechanical parts of the model.
+
+**Why does cooling just the bottom make such a large difference?**
+
+The outward heat flux on a cooled face is h × (T − Tₐᵢᵣ). The air is at 295.15 K and h is 5,000 W/(m² K) in every case. The first case also cools the sidewalls and the insides of the holes. Those surfaces add area, especially on the narrow arms. When only the undersides lose heat, the device must get hotter to shed the same electrical power. This changes the expansion of the hot and cold arms and the jaws move farther apart.
+
+**What is the difference between fixing the pads and fixing the roots?**
+
+The three pad bases are the surfaces that would sit on the substrate. Fixing those bases still allows the pad material above them to deform. The four beam roots are where the beams join those pads. Clamping the roots directly removes that compliance at the junctions. In our test this increased travel from 9.698 to 11.010 µm. The heating calculation stayed the same, so the tip remained at 726.25 °C. The direction of the travel change is specific to this geometry.
+
+**Why does our simulation differ slightly from the paper?**
+
+The plain design is within 0.07% in travel and 0.08 °C in upper tip temperature. All four perforated designs show less motion and lower temperatures. This points us towards the details introduced by the holes. Slight changes in placement or the mesh near a hole can change the current distribution, the heat generated and the bending stiffness. The exact cooled faces and the location used to sample each tip may also differ. We averaged each end face. The published figures alone cannot identify the cause.
+
+For two square rows, refinement moved the travel error from −2.04% to −1.75%, while the upper tip difference went from −5.05 to −10.00 °C. The single refinement test therefore leaves part of the discrepancy unexplained. A useful next test would vary only the mesh around the holes, keeping the geometry, face selections and tip averages fixed.
 
 **Why does the paper give both 11.24 µm and 21.24 µm?**
 
