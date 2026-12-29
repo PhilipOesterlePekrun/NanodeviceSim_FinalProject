@@ -1,68 +1,37 @@
-# Electrothermal microgrippers
+# Electrothermal Microgripper
 
-A ten-minute LaTeX Beamer presentation for *Numerical Simulation of Physical Nanodevices and Microsystems*, Tsinghua University, 30 December 2026. The ten main slides compare our COMSOL 6.4 reconstruction with the paper. Three backup slides cover model inputs, transient actuator tests and mesh refinement. The final slide is a blank template.
+[Download the PowerPoint](https://raw.githubusercontent.com/PhilipOesterlePekrun/NanodeviceSim_FinalProject/main/presentation.pptx) · [Speaker notes](Speaker_notes.md) · [Original paper](https://doi.org/10.3390/app131810140)
 
-## First build
+Open and edit `presentation.pptx` directly in PowerPoint. The file contains the figures, editable tables, chart workbooks and speaker notes. No build step is needed.
 
-Anyone can clone and build the slides without signing in. Pushing changes requires write access.
+## Ten-minute presentation
+
+| Section | Slides | Time |
+|---|---|---|
+| Paper summary | 1–3 | 0:00–2:30 |
+| Simulation workflow | 4–6 | 2:30–5:00 |
+| Results comparison | 7–9 | 5:00–7:30 |
+| Critical analysis | 10–12 | 7:30–10:00 |
+
+Use the **Notes** pane to rehearse and **Presenter View** during the talk. Slides 13–15 are hidden backup slides for questions. Slide 16 is a hidden blank template. Duplicate it, move the copy into the relevant section and unhide the copy before presenting.
+
+## Working together
+
+To get a local copy for the first time, run
 
 ```sh
 git clone https://github.com/PhilipOesterlePekrun/NanodeviceSim_FinalProject.git
 cd NanodeviceSim_FinalProject
-latexmk
 ```
 
-Open **`build/presentation.pdf`**. If you already use GitHub CLI, you can also clone with `gh repo clone PhilipOesterlePekrun/NanodeviceSim_FinalProject`.
+For later updates, close the deck and run `git pull --ff-only` from the repository folder before opening it again. Agree on one editor at a time because Git cannot merge concurrent PowerPoint edits.
 
-## Get the latest slides and render them
-
-Run these commands inside your clone. Commit any local edits first.
+Save and close PowerPoint. If you changed the speaking script, update [Speaker_notes.md](Speaker_notes.md) too. It is a separate rehearsal copy. With repository write access, share edits using
 
 ```sh
-git pull --ff-only
-latexmk
-```
-
-For automatic rebuilding after each save, start `latexmk -pvc` and leave it running. Stop it with Ctrl+C. Build products stay in the ignored `build/` directory.
-
-## Editing the talk
-
-- Edit [presentation.tex](presentation.tex). It contains all slides, speaker notes and formatting. Set the team names in `\author{}`.
-- To add a slide, copy the blank frame at the end of the file to the desired position. Put the title in the empty braces after `\begin{frame}`. The main talk ends at `\appendix`.
-- Use `\note{...}` for speaker notes, which are hidden in the PDF. Footers are blank by default. Use `\papersource{Table 4.}` only for material from the paper.
-- Keep figures in [assets/](assets/) and numerical inputs in [data/](data/). Use paths relative to the repository root.
-- The voltage plots read `data/Sweep_1_to_8V.csv` directly. The summary tables are editable LaTeX. If you replace results, update the matching tables and text as well.
-
-For example, after changing the results section, run the following.
-
-```sh
-latexmk
-git add presentation.tex
-git commit -m "Update the gripper comparison"
-git pull --rebase
+git add presentation.pptx Speaker_notes.md
+git commit -m "Update microgripper presentation"
 git push
 ```
 
-## Requirements
-
-A recent TeX Live or MiKTeX installation with pdfLaTeX, latexmk, Beamer, PGFPlots 1.17 or newer, booktabs, Latin Modern and standard LaTeX fonts is sufficient. Source Sans Pro is used when available. Helvetica is the fallback. On Debian or Ubuntu, a typical installation is
-
-```sh
-sudo apt install git latexmk texlive-latex-recommended texlive-pictures texlive-fonts-recommended lmodern
-```
-
-The slides build entirely from the checked-in assets and data. COMSOL and the original model files are unnecessary for rendering.
-
-## Strain energy and peak stress
-
-The [8 V mesh comparisons](data/Mesh_changes_8V.csv) give the original and refined values for each pair. Percentage changes use the first mesh as the denominator. The gripper comparison changes the global size preset. The actuator comparisons cover global refinement, local refinement at the roots and swept meshes. The swept cases change both the number of layers and the in-plane element size.
-
-The [stationary results](data/Strain_energy.csv) include 179 evaluations from 33 saved models. Each row identifies the model, solution dataset and applied voltage. For the five nominal grippers, `dset1` is the single 8 V solution and `dset2` is the sweep, which also includes 8 V. Mesh comparisons use the single solution. Motion is the difference of the mean vertical tip displacements for grippers and the mean displacement magnitude at the hot tip for individual actuators.
-
-We evaluated [total elastic strain energy](https://doc.comsol.com/6.4/doc/com.comsol.help.sme/sme_ug_theory.06.129.html) with `solid.Ws_tot` and peak von Mises stress with the original `peak(solid.mises)` operator. The column `integral_Ws_nJ` gives a separate volume integration of `solid.Ws` over all domains using integration order 6. The two evaluations of energy agree within 0.011% across the saved solutions. The paper does not supply energy targets. These comparisons test mesh sensitivity within our own model.
-
-## Sources
-
-P. Dadash Pour, M. Ghommem and A. Abdelkefi, [Modeling and Design Enhancement of Electrothermal Actuators for Microgripping Applications](https://doi.org/10.3390/app131810140), *Applied Sciences* **13**, 10140 (2023). The files beginning with `paper-` reproduce the authors' figure panels under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The geometry is Fig. 13. The perforation examples are Figs. 7a and 7d. The stress image is a cropped detail of the double square design from Fig. 19.
-
-The remaining figures and tables come from the group's saved submission. The cover and mesh examples come from pages 1 and 3 of `Model_and_Validation.pdf`. The two gripper views come from `Supplementary/05_Data/Grippers/Fields/`. The voltage sweep, Table 4 comparison, boundary tests, mesh comparison and stress sampling are from `Grippers/`. The nine-mesh study and Table 3 transient results come from `Actuators/` in the same data directory. Errors relative to the publication use its reported values as the reference.
+The [previous LaTeX project](_old/) includes the [COMSOL data](_old/data/) and [figures](_old/assets/). The PowerPoint is self-contained.
